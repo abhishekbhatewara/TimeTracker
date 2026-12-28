@@ -1,5 +1,5 @@
 {
-  "name": "Abhishek's Time Tracker",
+  "name": "Time Tracker",
   "short_name": "Time Tracker",
   "description": "Track where your time really goes.",
   "start_url": "./index.html",

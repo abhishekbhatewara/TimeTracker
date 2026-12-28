@@ -810,7 +810,7 @@ async function maybeAskDone(note) {
   if (!t || isDoneNow(t)) return;
   if (await askConfirm(`Logged time on “${t.title}”. Mark it done?`, "Yes", "No")) {
     if (!(await setTodoDone(t, true))) return;
-    renderTodos(); toast("Marked done");
+    renderTodos(); renderPlan(); renderCarryForward(); toast("Marked done");
   }
 }
 async function deleteEntry(id) {
