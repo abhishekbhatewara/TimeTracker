@@ -2078,8 +2078,11 @@ async function savePwSet() {
 }
 async function signUp() {
   if ($("#auth-pass").value.length < 6) return ($("#auth-msg").textContent = "Password must be 6+ characters");
-  const { error } = await sb.auth.signUp({ email: $("#auth-email").value.trim(), password: $("#auth-pass").value });
-  $("#auth-msg").textContent = error ? error.message : "Account created — signing you in…";
+  const { data, error } = await sb.auth.signUp({ email: $("#auth-email").value.trim(), password: $("#auth-pass").value });
+  // With a session, onAuthStateChange opens the app. Without one, the address still needs confirming.
+  $("#auth-msg").textContent = error ? error.message
+    : data.session ? "Account created — signing you in…"
+    : "Account created. Open the confirmation link we emailed you, then sign in.";
 }
 
 // ===================================================== wire up
